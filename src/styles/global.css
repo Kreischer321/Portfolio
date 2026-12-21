@@ -1,0 +1,117 @@
+:root {
+	--bg: #000000;
+	--bg-footer: #09090b;
+	--card: #111214;
+	--card-hover: #181a1e;
+	--border: #23252a;
+	--border-light: #383b44;
+
+	--text: #e4e4e7;
+	--text-light: #a8adb8;
+	--text-muted: #8b919d;
+
+	--nav-height: 64px;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: "Inter", Arial, sans-serif;
+	line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin-top: 0;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+	outline: 2px solid var(--text);
+	outline-offset: 3px;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+}
+
+.container {
+	max-width: 1080px;
+	margin: 0 auto;
+	padding: 0 1.5rem;
+}
+
+.section {
+	padding: 4rem 0;
+	border-top: 1px solid var(--border);
+	/* otherwise the sticky navbar covers the headings */
+	scroll-margin-top: var(--nav-height);
+}
+
+.section h2 {
+	margin-bottom: 2rem;
+	font-size: 2rem;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.card {
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+}
+
+.text-link {
+	text-decoration: underline;
+	text-decoration-color: var(--border-light);
+	text-underline-offset: 3px;
+}
+
+.text-link:hover {
+	text-decoration-color: var(--text);
+}
+
+.tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.tags li {
+	padding: 0.25rem 0.65rem;
+	border: 1px solid var(--border);
+	border-radius: 20px;
+	background: var(--card-hover);
+	font-size: 0.8rem;
+	font-weight: 500;
+}
+
+@media (max-width: 640px) {
+	.section {
+		padding: 3rem 0;
+	}
+
+	.section h2 {
+		font-size: 1.6rem;
+	}
+}

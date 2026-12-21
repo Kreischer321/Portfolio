@@ -1,0 +1,66 @@
+---
+const groups = [
+	{
+		title: "Backend",
+		skills: ["Python", "FastAPI", "NestJS", "Node.js", "REST APIs", "C#", "Java"],
+	},
+	{
+		title: "Frontend",
+		skills: ["Angular", "TypeScript", "Vue.js", "JavaScript", "HTML & CSS"],
+	},
+	{
+		title: "Databases & Tools",
+		skills: [
+			"PostgreSQL",
+			"SQL",
+			"MongoDB",
+			"Git",
+			"Docker",
+			"Networking & Cybersecurity",
+			"System Design",
+			"Data Science",
+		],
+	},
+];
+---
+
+<section id="tech-stack" class="section">
+	<div class="container">
+		<h2>Tech Stack</h2>
+
+		<div class="grid">
+			{groups.map((group) => (
+				<div class="card">
+					<h3>{group.title}</h3>
+					<ul class="tags">
+						{group.skills.map((skill) => <li>{skill}</li>)}
+					</ul>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.25rem;
+	}
+
+	.card {
+		padding: 1.5rem;
+	}
+
+	h3 {
+		margin-bottom: 1rem;
+		font-size: 1.05rem;
+		font-weight: 600;
+	}
+
+	@media (max-width: 800px) {
+		.grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

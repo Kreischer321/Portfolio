@@ -1,0 +1,135 @@
+---
+import { Image } from "astro:assets";
+import droneImg from "../images/Drone.jpeg";
+import emotionImg from "../images/Neuralnetwork.png";
+import skiSchoolImg from "../images/Skischool.png";
+
+const projects = [
+	{
+		title: "Drone Control Platform",
+		type: "School project",
+		image: droneImg,
+		alt: "Drone camera view with joysticks and flight data",
+		goal: "Manage and fly drones from one app, on a computer or a phone.",
+		solution:
+			"A web app where you steer the drone in the browser and see its telemetry live.",
+		tech: ["Python", "FastAPI", "Vue.js", "JavaScript"],
+	},
+	{
+		title: "Live Emotion Recognition",
+		type: "Computer vision",
+		image: emotionImg,
+		alt: "Webcam image with detected faces and their emotions",
+		goal: "Recognize emotions on a webcam in real time, without internet.",
+		solution:
+			"A small CNN (305k parameters) trained for this project. YuNet finds the faces, and there is a challenge mode with a high score list.",
+		tech: ["Python", "TensorFlow / Keras", "OpenCV", "ONNX", "NumPy"],
+	},
+	{
+		title: "Ski School Management",
+		type: "Diploma thesis",
+		image: skiSchoolImg,
+		alt: "Ski school dashboard with the schedule of a course day",
+		goal: "Move the planning and administration of a ski school online.",
+		solution:
+			"A web app for courses, instructors and the daily schedule.",
+		tech: ["Python", "FastAPI", "Angular", "TypeScript"],
+	},
+];
+---
+
+<section id="projects" class="section">
+	<div class="container">
+		<h2>Projects</h2>
+
+		<div class="grid">
+			{projects.map((project) => (
+				<article class="card">
+					<Image src={project.image} alt={project.alt} width={800} />
+
+					<div class="content">
+						<span class="type">{project.type}</span>
+						<h3>{project.title}</h3>
+						<p><b>Goal:</b> {project.goal}</p>
+						<p><b>Solution:</b> {project.solution}</p>
+
+						<ul class="tags">
+							{project.tech.map((tech) => <li>{tech}</li>)}
+						</ul>
+					</div>
+				</article>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.25rem;
+	}
+
+	.card {
+		display: flex;
+		flex-direction: column;
+		overflow: hidden;
+	}
+
+	/* the screenshots have different sizes */
+	.card img {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: contain;
+		background: var(--bg-footer);
+		border-bottom: 1px solid var(--border);
+	}
+
+	.content {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		padding: 1.4rem;
+	}
+
+	.type {
+		color: var(--text-muted);
+		font-size: 0.8rem;
+	}
+
+	h3 {
+		margin-bottom: 0.9rem;
+		font-size: 1.1rem;
+		font-weight: 600;
+	}
+
+	p {
+		margin-bottom: 0.7rem;
+		color: var(--text-light);
+		font-size: 0.9rem;
+	}
+
+	b {
+		color: var(--text);
+		font-weight: 600;
+	}
+
+	.tags {
+		margin-top: auto;
+		padding-top: 0.9rem;
+		border-top: 1px solid var(--border);
+	}
+
+	@media (max-width: 1000px) {
+		.grid {
+			grid-template-columns: repeat(2, 1fr);
+		}
+	}
+
+	@media (max-width: 680px) {
+		.grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

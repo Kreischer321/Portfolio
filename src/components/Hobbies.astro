@@ -1,0 +1,78 @@
+---
+import { Image } from "astro:assets";
+import climberImg from "../images/Climber.png";
+import firefighterImg from "../images/Firefighter.png";
+---
+
+<section id="hobbies" class="section">
+	<div class="hobbies">
+		<Image src={climberImg} alt="Climber on an overhanging rock" width={1000} />
+
+		<div class="text">
+			<h2>Hobbies</h2>
+			<p>
+				When I'm not sitting at the computer, I'm usually out climbing
+				or ski touring. I'm also an active member of the volunteer fire
+				department.
+			</p>
+			<ul class="tags">
+				<li>Sport Climbing</li>
+				<li>Ski Touring</li>
+				<li>Volunteer Fire Department</li>
+			</ul>
+		</div>
+
+		<Image src={firefighterImg} alt="Firefighter in front of a fire truck" width={1000} />
+	</div>
+</section>
+
+<style>
+	.section {
+		padding: 2rem 0;
+	}
+
+	.hobbies {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+	}
+
+	img {
+		width: 32%;
+		max-width: 540px;
+		height: auto;
+	}
+
+	.text {
+		max-width: 470px;
+		text-align: center;
+	}
+
+	h2 {
+		margin-bottom: 1rem;
+	}
+
+	p {
+		color: var(--text-light);
+	}
+
+	.tags {
+		justify-content: center;
+	}
+
+	/* not enough space for the pictures next to the text */
+	@media (max-width: 960px) {
+		.section {
+			padding: 3rem 1.5rem;
+		}
+
+		.hobbies {
+			justify-content: center;
+		}
+
+		img {
+			display: none;
+		}
+	}
+</style>
